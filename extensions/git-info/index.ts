@@ -112,7 +112,12 @@ export default function gitInfo(pi: ExtensionAPI) {
             run("git", ["rev-parse", "--short", "HEAD"], ctx, GIT_TIMEOUT_MS),
             run(
               "git",
-              ["status", "--porcelain=v1", "--untracked-files=all"],
+              [
+                "--no-optional-locks",
+                "status",
+                "--porcelain=v1",
+                "--untracked-files=all",
+              ],
               ctx,
               GIT_TIMEOUT_MS,
             ),
